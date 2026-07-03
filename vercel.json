@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/*.php": {
+      "runtime": "vercel-php@0.9.0",
+      "memory": 1024,
+      "maxDuration": 30
+    }
+  },
+  "routes": [
+    { "src": "/assets/(.*)", "dest": "/assets/$1" },
+    { "src": "/uploads/(.*)", "dest": "/uploads/$1" },
+    { "src": "/api.php(.*)", "dest": "/api/api.php$1" },
+    { "src": "/setup.php(.*)", "dest": "/api/setup.php$1" },
+    { "src": "/receipt.php(.*)", "dest": "/api/receipt.php$1" },
+    { "src": "/print_receipt.php(.*)", "dest": "/api/print_receipt.php$1" },
+    { "src": "/download_receipt.php(.*)", "dest": "/api/download_receipt.php$1" },
+    { "src": "/health.php(.*)", "dest": "/api/health.php$1" },
+    { "src": "/(.*)", "dest": "/api/index.php" }
+  ]
+}
